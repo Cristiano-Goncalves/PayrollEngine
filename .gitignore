@@ -1,0 +1,23 @@
+# Build e dependências .NET / C#
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+.vscode/
+
+# Configurações locais e segredos (Senhas de banco / Connection Strings)
+appsettings.Development.json
+appsettings.Local.json
+*.env
+
+# Dumps e backups locais de banco de dados
+*.sql.bak
+*.dump
+*.db
+*.sqlite
+
+# Arquivos de Sistema Operacional
+.DS_Store
+Thumbs.db
