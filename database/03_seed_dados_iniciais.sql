@@ -13,19 +13,19 @@ SET @UsuarioSeed = 'SYSTEM_SEED';
 -- ============================================================================
 
 INSERT INTO CentrosCusto (Codigo, Descricao, Ativo, UsuarioCriacao) VALUES
-('CC-100', 'Administrativo e Financeiro', TRUE, @UsuarioSeed),
-('CC-200', 'Tecnologia e Desenvolvimento', TRUE, @UsuarioSeed),
-('CC-300', 'Operacoes e Logistica', TRUE, @UsuarioSeed);
+('100', 'Administrativo e Financeiro', TRUE, @UsuarioSeed),
+('200', 'Tecnologia e Desenvolvimento', TRUE, @UsuarioSeed),
+('300', 'Operacoes e Logistica', TRUE, @UsuarioSeed);
 
 INSERT INTO HorariosTrabalho (Codigo, Descricao, CargaHorariaSemanal, JornadaMensalHoras, Ativo, UsuarioCriacao) VALUES
-('HOR-220', 'Comercial 44h Semanais (Seg a Sab)', 44.00, 220.00, TRUE, @UsuarioSeed),
-('HOR-200', 'Administrativo 40h Semanais (Seg a Sex)', 40.00, 200.00, TRUE, @UsuarioSeed),
-('HOR-180', 'Turno 36h Semanais (6h Diarias)', 36.00, 180.00, TRUE, @UsuarioSeed),
-('HOR-150', 'Estagio / Aprendiz 30h Semanais', 30.00, 150.00, TRUE, @UsuarioSeed);
+('220', 'Comercial 44h Semanais (Seg a Sab)', 44.00, 220.00, TRUE, @UsuarioSeed),
+('200', 'Administrativo 40h Semanais (Seg a Sex)', 40.00, 200.00, TRUE, @UsuarioSeed),
+('180', 'Turno 36h Semanais (6h Diarias)', 36.00, 180.00, TRUE, @UsuarioSeed),
+('150', 'Estagio / Aprendiz 30h Semanais', 30.00, 150.00, TRUE, @UsuarioSeed);
 
 INSERT INTO TiposValeTransporte (Codigo, Descricao, Operadora, ValorTarifaAtual, DataUltimaAtualizacaoTarifa, Ativo, UsuarioCriacao) VALUES
-('VT-URB-01', 'Vale Transporte Urbano Municipal', 'Consorcio Transporte Urbano', 4.50, '2026-01-01', TRUE, @UsuarioSeed),
-('VT-MET-02', 'Vale Transporte Metropolitano Integrado', 'Integracao Metropolitana', 7.80, '2026-01-01', TRUE, @UsuarioSeed);
+('001', 'Vale Transporte Urbano Municipal', 'Consorcio Transporte Urbano', 4.50, '2026-01-01', TRUE, @UsuarioSeed),
+('002', 'Vale Transporte Metropolitano Integrado', 'Integracao Metropolitana', 7.80, '2026-01-01', TRUE, @UsuarioSeed);
 
 INSERT INTO Bancos (CodigoFebraban, NomeBanco, Ativo, UsuarioCriacao) VALUES
 ('001', 'Banco do Brasil S.A.', TRUE, @UsuarioSeed),
@@ -35,11 +35,11 @@ INSERT INTO Bancos (CodigoFebraban, NomeBanco, Ativo, UsuarioCriacao) VALUES
 ('260', 'Nu Pagamentos S.A. (Nubank)', TRUE, @UsuarioSeed);
 
 INSERT INTO TiposVinculo (Codigo, Descricao, CodigoCategoriaEsocial, AliquotaFgtsPadrao, GeraProvisao, Ativo, UsuarioCriacao) VALUES
-('CLT-IND', 'Empregado CLT Prazo Indeterminado', '101', 8.00, TRUE, TRUE, @UsuarioSeed),
-('CLT-INT', 'Empregado Contrato Intermitente', '111', 8.00, FALSE, TRUE, @UsuarioSeed),
-('APRENDIZ', 'Menor / Jovem Aprendiz (Lei 10.097)', '103', 2.00, TRUE, TRUE, @UsuarioSeed),
-('ESTAGIO', 'Estagiario (Lei 11.788)', '901', 0.00, FALSE, TRUE, @UsuarioSeed),
-('DIRETOR', 'Diretor Nao Empregado (Estatutario)', '721', 8.00, FALSE, TRUE, @UsuarioSeed);
+('101', 'Empregado CLT Prazo Indeterminado', '101', 8.00, TRUE, TRUE, @UsuarioSeed),
+('111', 'Empregado Contrato Intermitente', '111', 8.00, FALSE, TRUE, @UsuarioSeed),
+('103', 'Menor / Jovem Aprendiz (Lei 10.097)', '103', 2.00, TRUE, TRUE, @UsuarioSeed),
+('901', 'Estagiario (Lei 11.788)', '901', 0.00, FALSE, TRUE, @UsuarioSeed),
+('721', 'Diretor Nao Empregado (Estatutario)', '721', 8.00, FALSE, TRUE, @UsuarioSeed);
 
 INSERT INTO TiposParentesco (CodigoEsocial, Descricao, PermiteSalarioFamilia, IdadeLimiteIrrf, Ativo, UsuarioCriacao) VALUES
 ('01', 'Conjuge ou Companheiro(a)', FALSE, NULL, TRUE, @UsuarioSeed),
@@ -207,12 +207,12 @@ INSERT INTO Funcionarios (
     CentroCustoId, HorarioTrabalhoId, TipoVinculoId, BancoId, Agencia, ContaCorrente, ChavePix,
     UsuarioCriacao
 ) VALUES (
-    'MAT-0001', 'Colaborador Teste Alfa', '00000000191', '1992-05-14', 'alfa.teste@exemplo.com.br', '85999990001',
+    '0001', 'Colaborador Teste Alfa', '00000000191', '1992-05-14', 'alfa.teste@exemplo.com.br', '85999990001',
     'Contato Emergencia Alfa', '85999990002', 'TRADICIONAL', 'MENSAL',
     1850.00, TRUE, '2025-02-01', '2025-02-01', 'ATIVO',
-    (SELECT Id FROM CentrosCusto WHERE Codigo = 'CC-300'),
-    (SELECT Id FROM HorariosTrabalho WHERE Codigo = 'HOR-220'),
-    (SELECT Id FROM TiposVinculo WHERE Codigo = 'CLT-IND'),
+    (SELECT Id FROM CentrosCusto WHERE Codigo = '300'),
+    (SELECT Id FROM HorariosTrabalho WHERE Codigo = '220'),
+    (SELECT Id FROM TiposVinculo WHERE Codigo = '101'),
     (SELECT Id FROM Bancos WHERE CodigoFebraban = '001'),
     '0001', '10001-0', 'alfa.teste@exemplo.com.br',
     @UsuarioSeed
@@ -226,12 +226,12 @@ INSERT INTO Funcionarios (
     CentroCustoId, HorarioTrabalhoId, TipoVinculoId, BancoId, Agencia, ContaCorrente, ChavePix,
     UsuarioCriacao
 ) VALUES (
-    'MAT-0002', 'Colaborador Teste Beta', '00000000272', '1988-09-20', 'beta.teste@exemplo.com.br', '85999990003',
+    '0002', 'Colaborador Teste Beta', '00000000272', '1988-09-20', 'beta.teste@exemplo.com.br', '85999990003',
     'Contato Emergencia Beta', '85999990004', 'TRADICIONAL', 'MENSAL',
     6200.00, TRUE, '2024-06-10', '2024-06-10', 'ATIVO',
-    (SELECT Id FROM CentrosCusto WHERE Codigo = 'CC-200'),
-    (SELECT Id FROM HorariosTrabalho WHERE Codigo = 'HOR-200'),
-    (SELECT Id FROM TiposVinculo WHERE Codigo = 'CLT-IND'),
+    (SELECT Id FROM CentrosCusto WHERE Codigo = '200'),
+    (SELECT Id FROM HorariosTrabalho WHERE Codigo = '200'),
+    (SELECT Id FROM TiposVinculo WHERE Codigo = '101'),
     (SELECT Id FROM Bancos WHERE CodigoFebraban = '341'),
     '0202', '20002-1', 'beta.teste@exemplo.com.br',
     @UsuarioSeed
@@ -245,12 +245,12 @@ INSERT INTO Funcionarios (
     CentroCustoId, HorarioTrabalhoId, TipoVinculoId, BancoId, Agencia, ContaCorrente, ChavePix,
     UsuarioCriacao
 ) VALUES (
-    'MAT-0003', 'Colaborador Teste Gama', '00000000353', '1997-11-03', 'gama.teste@exemplo.com.br', '85999990005',
+    '0003', 'Colaborador Teste Gama', '00000000353', '1997-11-03', 'gama.teste@exemplo.com.br', '85999990005',
     'Contato Emergencia Gama', '85999990006', 'INTERMITENTE', 'HORISTA',
     25.00, TRUE, '2026-01-15', '2026-01-15', 'ATIVO',
-    (SELECT Id FROM CentrosCusto WHERE Codigo = 'CC-300'),
+    (SELECT Id FROM CentrosCusto WHERE Codigo = '300'),
     NULL,
-    (SELECT Id FROM TiposVinculo WHERE Codigo = 'CLT-INT'),
+    (SELECT Id FROM TiposVinculo WHERE Codigo = '111'),
     (SELECT Id FROM Bancos WHERE CodigoFebraban = '260'),
     '0001', '30003-2', 'gama.teste@exemplo.com.br',
     @UsuarioSeed
@@ -261,7 +261,7 @@ INSERT INTO Dependentes (
     FuncionarioId, TipoParentescoId, NomeCompleto, Cpf, DataNascimento,
     IncideIrrf, IncideSalarioFamilia, PossuiInvalidez, UsuarioCriacao
 ) VALUES (
-    (SELECT Id FROM Funcionarios WHERE Matricula = 'MAT-0001'),
+    (SELECT Id FROM Funcionarios WHERE Matricula = '0001'),
     (SELECT Id FROM TiposParentesco WHERE CodigoEsocial = '03'),
     'Dependente Teste Alfa Junior', '00000000434', '2021-03-10',
     TRUE, TRUE, FALSE, @UsuarioSeed
@@ -281,8 +281,8 @@ INSERT INTO DependentesDocumentosSalarioFamilia (
 INSERT INTO FuncionariosValeTransporte (
     FuncionarioId, TipoValeTransporteId, QuantidadeDiaria, PercentualDescontoLegal, DataInicio, DataFim, UsuarioCriacao
 ) VALUES (
-    (SELECT Id FROM Funcionarios WHERE Matricula = 'MAT-0001'),
-    (SELECT Id FROM TiposValeTransporte WHERE Codigo = 'VT-URB-01'),
+    (SELECT Id FROM Funcionarios WHERE Matricula = '0001'),
+    (SELECT Id FROM TiposValeTransporte WHERE Codigo = '001'),
     2, 6.00, '2025-02-01', NULL, @UsuarioSeed
 );
 
@@ -291,7 +291,7 @@ INSERT INTO ConvocacoesIntermitentes (
     FuncionarioId, CodigoConvocacao, DataConvocacao, DataInicioPrestacao,
     DataFimPrestacao, DataPagamentoPrevista, HorasTrabalhadas, StatusConvocacao, Observacao, UsuarioCriacao
 ) VALUES (
-    (SELECT Id FROM Funcionarios WHERE Matricula = 'MAT-0003'),
-    'CONV-2026-0001', '2026-11-01 09:00:00', '2026-11-05',
+    (SELECT Id FROM Funcionarios WHERE Matricula = '0003'),
+    '20260001', '2026-11-01 09:00:00', '2026-11-05',
     '2026-11-10', '2026-11-12', 32.00, 'ENCERRADA', 'Convocacao de teste para validacao de recibo intermitente', @UsuarioSeed
 );
