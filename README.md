@@ -72,12 +72,12 @@ sequenceDiagram
 
 ## Escopo Funcional
 
-* **Gestão Contratual e Pessoal:** Controle de vínculos (Empregado, Estagiário, Jovem Aprendiz, Diretor), contratos de experiência com prorrogação, jornada mensal, dependentes, pensões alimentícias, vale-transporte e convocações de trabalho intermitente.
-* **Controle Legal de Salário-Família:** Gestão de prazos e entregas periódicas de cartão de vacinação e declaração de frequência escolar para liberação ou bloqueio automático de cotas.
-* **Provisões Mensais:** Apuração mensal de avos de Férias + 1/3 Constitucional, 13º Salário e encargos incidentes (INSS Patronal e FGTS), com absorção automática de reajustes salariais.
-* **Back-Office Integrado:**
-  * **Contabilidade:** Lotes de partidas dobradas (Débito/Crédito) rateados por Centro de Custo.
-  * **Financeiro:** Títulos no Contas a Pagar para líquidos salariais (individual ou aglutinado em borderô/CNAB), pensões judiciais e guias tributárias (DARF e FGTS Digital).
+- **Gestão Contratual e Pessoal:** Controle de vínculos (Empregado, Estagiário, Jovem Aprendiz, Diretor), contratos de experiência com prorrogação, jornada mensal, dependentes, pensões alimentícias, vale-transporte e convocações de trabalho intermitente.
+- **Controle Legal de Salário-Família:** Gestão de prazos e entregas periódicas de cartão de vacinação e declaração de frequência escolar para liberação ou bloqueio automático de cotas.
+- **Provisões Mensais:** Apuração mensal de avos de Férias + 1/3 Constitucional, 13º Salário e encargos incidentes (INSS Patronal e FGTS), com absorção automática de reajustes salariais.
+- **Back-Office Integrado:**
+  - **Contabilidade:** Lotes de partidas dobradas (Débito/Crédito) rateados por Centro de Custo.
+  - **Financeiro:** Títulos no Contas a Pagar para líquidos salariais (individual ou aglutinado em borderô/CNAB), pensões judiciais e guias tributárias (DARF e FGTS Digital).
 
 ---
 
@@ -94,8 +94,24 @@ sequenceDiagram
 ## Roadmap de Desenvolvimento
 
 - [x] **Fase 1:** Modelagem de dados (28 tabelas normalizadas), definição de requisitos e fluxo lógico.
-- [ ] **Fase 2:** Scripts DDL do MySQL (`database/01_create_tables.sql` e `database/02_create_foreign_keys.sql`) e carga inicial (`database/03_seed_dados_iniciais.sql`).
+- [x] **Fase 2:** Scripts DDL do MySQL (`database/01_create_tables.sql` e `database/02_create_foreign_keys.sql`) e carga inicial (`database/03_seed_dados_iniciais.sql`).
 - [ ] **Fase 3:** Implementação da API REST — Domínio Pessoal e Tabelas Auxiliares.
 - [ ] **Fase 4:** Implementação do Motor de Cálculo da Folha (INSS, IRRF, FGTS, Benefícios e Intermitentes).
 - [ ] **Fase 5:** Implementação do Motor de Provisões Mensais (Férias e 13º Salário).
 - [ ] **Fase 6:** Integração Contábil e Financeira (Contas a Pagar individual e aglutinado).
+
+---
+
+## Autor
+
+**Cristiano Gonçalves**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)]([https://www.linkedin.com/in/cristianogoncalves86](https://www.linkedin.com/in/cristianogoncalves86))
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Cristiano-Goncalves)
+
+---
+
+## Licença
+
+Copyright © 2026 **Cristiano Gonçalves**. Todos os direitos reservados.  
+Consulte o arquivo [LICENSE](LICENSE) para detalhes sobre os termos de uso e restrições comerciais.
